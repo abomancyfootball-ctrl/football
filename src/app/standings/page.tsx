@@ -1,0 +1,5 @@
+import { SiteHeader } from "@/components/site-header";
+import { SectionHeading } from "@/components/section-heading";
+import { teams } from "@/lib/demo-data";
+
+export default function StandingsPage(){return <><SiteHeader/><main className="container" style={{padding:"48px 0 80px"}}><SectionHeading eyebrow="LEAGUE TABLE" title="ترتيب المجموعات" note="ترتيب تجريبي للعرض فقط — سيتم ربطه بنتائج المباريات المعتمدة."/>{["A","B"].map(group=><section className="panel" key={group} style={{padding:18,marginBottom:20}}><h3 style={{margin:"0 0 12px"}}>المجموعة {group}</h3><div className="table-wrap"><table><thead><tr>{["#","الفريق","لعب","فاز","تعادل","خسر","له","عليه","النقاط"].map(x=><th key={x}>{x}</th>)}</tr></thead><tbody>{teams.filter(t=>t.group===group).sort((a,b)=>b.points-a.points || (b.gf-b.ga)-(a.gf-a.ga)).map((t,i)=><tr key={t.id}><td className="gold">{i+1}</td><td><b>{t.name}</b></td><td>{t.played}</td><td>{t.won}</td><td>{t.drawn}</td><td>{t.lost}</td><td>{t.gf}</td><td>{t.ga}</td><td className="gold"><b>{t.points}</b></td></tr>)}</tbody></table></div></section>)}</main></>}
