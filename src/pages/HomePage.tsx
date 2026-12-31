@@ -113,9 +113,9 @@ export const HomePage: React.FC = () => {
   );
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen w-full max-w-full overflow-x-clip">
       {/* ===== FULL-BLEED PLAYER HERO (100% BACKGROUND, VIVID & COMPLETE) ===== */}
-      <section className="relative overflow-hidden bg-[#030A0F] text-white">
+      <section className="relative w-full overflow-hidden bg-[#030A0F] text-white">
         {/* Full-bleed edge-to-edge player photo anchored cleanly so head, body, ball & trail are all visible */}
         <div className="relative w-full min-h-[calc(100vh-4rem)] flex flex-col justify-between">
           <img
@@ -124,9 +124,10 @@ export const HomePage: React.FC = () => {
             className="pointer-events-none select-none absolute inset-0 h-full w-full object-cover object-[50%_18%] animate-ken-burns"
           />
 
-          {/* Narrow directional edge fade ONLY behind the text column — leaves the player 100% bright & crystal clear */}
+          {/* Balanced mobile scrim so text is crystal clear on phones; narrow edge fade on desktop */}
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#030A0F]/90 via-[#030A0F]/45 to-[#030A0F]/35 lg:hidden" />
           <div
-            className={`pointer-events-none absolute inset-0 ${
+            className={`pointer-events-none absolute inset-0 hidden lg:block ${
               lang === 'ar'
                 ? 'bg-[linear-gradient(270deg,rgba(3,10,15,0.88)_0%,rgba(3,10,15,0.52)_34%,rgba(3,10,15,0.0)_60%)]'
                 : 'bg-[linear-gradient(90deg,rgba(3,10,15,0.88)_0%,rgba(3,10,15,0.52)_34%,rgba(3,10,15,0.0)_60%)]'
@@ -142,19 +143,19 @@ export const HomePage: React.FC = () => {
           </div>
 
           {/* Text overlay cleanly positioned on the side (leaves center player unobstructed) */}
-          <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-8 flex-1 flex items-center">
-            <div className="max-w-xl">
+          <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 pt-8 sm:pt-14 pb-8 flex-1 flex items-center">
+            <div className="w-full max-w-xl">
               <motion.div
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45 }}
                 className="flex flex-wrap items-center gap-2 mb-4"
               >
-                <span className="inline-flex items-center gap-2 rounded-full border border-neon/40 bg-pitch-950/65 backdrop-blur-md px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-neon">
-                  <TournamentLogo size={20} />
-                  {t.hero.badge}
+                <span className="inline-flex items-center gap-2 rounded-full border border-neon/40 bg-pitch-950/70 backdrop-blur-md px-3 py-1 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-neon max-w-full">
+                  <TournamentLogo size={18} className="shrink-0" />
+                  <span className="truncate">{t.hero.badge}</span>
                 </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/40 bg-pitch-950/65 backdrop-blur-md px-3 py-1 text-xs font-bold uppercase tracking-wider text-cyan-200">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/40 bg-pitch-950/70 backdrop-blur-md px-3 py-1 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-cyan-200 max-w-full">
                   {state.settings.playersPerTeam ?? 5}v{state.settings.playersPerTeam ?? 5} • {t.rules.subs}:{' '}
                   {state.settings.subsTbd ? t.rules.subsTbd : state.settings.maxSubstitutes ?? 0}
                 </span>
@@ -164,7 +165,7 @@ export const HomePage: React.FC = () => {
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.06 }}
-                className="font-display text-5xl sm:text-6xl xl:text-[5.25rem] font-extrabold uppercase leading-[0.94] tracking-tight drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)]"
+                className="font-display text-4xl sm:text-6xl xl:text-[5.25rem] font-extrabold uppercase leading-[0.98] tracking-tight break-words drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)]"
               >
                 {lang === 'ar' ? (
                   <>
@@ -209,7 +210,7 @@ export const HomePage: React.FC = () => {
                 <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-neon mb-2">
                   {t.hero.countdownTitle}
                 </p>
-                <div className="inline-flex items-center gap-2 sm:gap-3 rounded-2xl border border-white/15 bg-black/55 backdrop-blur-md px-3 sm:px-4 py-2.5">
+                <div className="flex w-full max-w-xs sm:w-auto sm:inline-flex items-center justify-between gap-1 sm:gap-3 rounded-2xl border border-white/15 bg-black/55 backdrop-blur-md px-3 sm:px-4 py-2.5">
                   {[
                     { label: t.hero.days, value: countdown.days },
                     { label: t.hero.hours, value: countdown.hours },
@@ -217,15 +218,15 @@ export const HomePage: React.FC = () => {
                     { label: t.hero.secs, value: countdown.secs },
                   ].map((unit, idx) => (
                     <React.Fragment key={unit.label}>
-                      <div className="text-center min-w-[44px] sm:min-w-[54px]">
-                        <div className="font-display text-2xl sm:text-3xl font-extrabold text-white tabular-nums leading-none">
+                      <div className="text-center flex-1 sm:flex-none min-w-[38px] sm:min-w-[54px]">
+                        <div className="font-display text-xl sm:text-3xl font-extrabold text-white tabular-nums leading-none">
                           {String(unit.value).padStart(2, '0')}
                         </div>
-                        <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-300 mt-1">
+                        <div className="text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider text-slate-300 mt-1">
                           {unit.label}
                         </div>
                       </div>
-                      {idx < 3 && <span className="text-neon/60 font-bold text-xl pb-3">:</span>}
+                      {idx < 3 && <span className="text-neon/60 font-bold text-base sm:text-xl pb-3">:</span>}
                     </React.Fragment>
                   ))}
                 </div>
@@ -384,15 +385,19 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* ===== LIVE TICKER STRIP ===== */}
-      <div className="overflow-hidden border-y border-neon/25 bg-neon text-pitch-950 py-2">
-        <div className="flex whitespace-nowrap animate-ticker w-max">
+      {/* ===== LIVE TICKER STRIP (Natural direction for EN & Arabic RTL) ===== */}
+      <div className="w-full max-w-full overflow-hidden border-y border-neon/25 bg-neon text-pitch-950 py-2">
+        <div
+          className={`flex whitespace-nowrap w-max ${
+            lang === 'ar' ? 'animate-ticker-rtl' : 'animate-ticker'
+          }`}
+        >
           {[...tickerItems, ...tickerItems].map((item, idx) => (
             <span
               key={idx}
               className="mx-6 inline-flex items-center gap-2 font-display text-sm sm:text-base font-extrabold uppercase tracking-wider"
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-pitch-950" />
+              <span className="h-1.5 w-1.5 rounded-full bg-pitch-950 shrink-0" />
               {item}
             </span>
           ))}

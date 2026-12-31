@@ -67,7 +67,7 @@ export const App: React.FC = () => {
       <HashRouter>
         <AnimatedBackground />
         <ScrollProgress />
-        <div className="flex min-h-screen flex-col relative">
+        <div className="flex min-h-screen w-full max-w-full overflow-x-clip flex-col relative">
           <Navbar />
           <main className="flex-1">
             <AnimatedRoutes />

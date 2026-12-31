@@ -33,6 +33,7 @@ export default {
       animation: {
         'pulse-live': 'pulseLive 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite',
         ticker: 'ticker 28s linear infinite',
+        'ticker-rtl': 'tickerRtl 28s linear infinite',
         'float-slow': 'floatSlow 6s ease-in-out infinite',
       },
       keyframes: {
@@ -43,6 +44,10 @@ export default {
         ticker: {
           '0%': { transform: 'translateX(0%)' },
           '100%': { transform: 'translateX(-50%)' },
+        },
+        tickerRtl: {
+          '0%': { transform: 'translateX(0%)' },
+          '100%': { transform: 'translateX(50%)' },
         },
         floatSlow: {
           '0%, 100%': { transform: 'translateY(0px)' },

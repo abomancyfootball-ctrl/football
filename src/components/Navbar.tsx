@@ -47,17 +47,17 @@ export const Navbar: React.FC = () => {
           : 'bg-white/85 dark:bg-pitch-950/85 border-slate-200 dark:border-white/10 backdrop-blur-xl'
       }`}
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex h-16 items-center justify-between gap-3">
+      <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
+        <div className="flex h-16 items-center justify-between gap-2">
           {/* Brand */}
           <Link
             to="/"
-            className="flex items-center gap-2.5 shrink-0 group"
+            className="flex items-center gap-2 min-w-0 shrink group"
             onClick={() => setMobileOpen(false)}
           >
-            <TournamentLogo size={38} className="transition-transform duration-300 group-hover:scale-105" />
-            <div className="leading-none">
-              <div className="font-display text-xl font-extrabold tracking-wide uppercase">
+            <TournamentLogo size={32} className="sm:w-[38px] sm:h-[38px] shrink-0 transition-transform duration-300 group-hover:scale-105" />
+            <div className="leading-none min-w-0">
+              <div className="font-display text-base sm:text-xl font-extrabold tracking-wide uppercase truncate">
                 {lang === 'ar' ? (
                   <span className="text-neon">{t.brand}</span>
                 ) : (
@@ -67,7 +67,7 @@ export const Navbar: React.FC = () => {
                 )}
               </div>
               <div
-                className={`text-[10px] font-semibold uppercase tracking-[0.18em] ${
+                className={`hidden sm:block text-[10px] font-semibold uppercase tracking-[0.18em] ${
                   isHomeHero ? 'text-slate-400' : 'text-slate-500 dark:text-slate-400'
                 }`}
               >
@@ -102,13 +102,13 @@ export const Navbar: React.FC = () => {
           </nav>
 
           {/* Action icons */}
-          <div className="flex items-center gap-1.5 sm:gap-2">
+          <div className="flex items-center gap-1 sm:gap-2 shrink-0">
             {/* Search button */}
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label="Search"
-              className={`inline-flex h-9 w-9 items-center justify-center rounded-xl border transition ${
+              className={`inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl border transition ${
                 isHomeHero
                   ? 'border-white/15 bg-white/5 text-slate-200 hover:border-neon/60 hover:text-neon'
                   : 'border-slate-200 dark:border-white/15 bg-slate-100/80 dark:bg-white/5 text-slate-700 dark:text-slate-200 hover:border-neon/60 hover:text-neon'
@@ -123,7 +123,7 @@ export const Navbar: React.FC = () => {
                 type="button"
                 onClick={() => setNotifOpen((o) => !o)}
                 aria-label={t.common.notifications}
-                className={`relative inline-flex h-9 w-9 items-center justify-center rounded-xl border transition ${
+                className={`relative inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl border transition ${
                   isHomeHero
                     ? 'border-white/15 bg-white/5 text-slate-200 hover:border-neon/60 hover:text-neon'
                     : 'border-slate-200 dark:border-white/15 bg-slate-100/80 dark:bg-white/5 text-slate-700 dark:text-slate-200 hover:border-neon/60 hover:text-neon'
@@ -193,7 +193,7 @@ export const Navbar: React.FC = () => {
             <button
               type="button"
               onClick={toggleLang}
-              className={`inline-flex h-9 items-center gap-1 rounded-xl border px-2.5 text-xs font-bold transition ${
+              className={`inline-flex h-8 sm:h-9 items-center gap-1 rounded-xl border px-2 sm:px-2.5 text-[11px] sm:text-xs font-bold transition ${
                 isHomeHero
                   ? 'border-white/15 bg-white/5 text-slate-200 hover:border-neon/60 hover:text-neon'
                   : 'border-slate-200 dark:border-white/15 bg-slate-100/80 dark:bg-white/5 text-slate-700 dark:text-slate-200 hover:border-neon/60 hover:text-neon'
@@ -209,7 +209,7 @@ export const Navbar: React.FC = () => {
               type="button"
               onClick={toggleDark}
               aria-label="Toggle theme"
-              className={`inline-flex h-9 w-9 items-center justify-center rounded-xl border transition ${
+              className={`hidden sm:inline-flex h-9 w-9 items-center justify-center rounded-xl border transition ${
                 isHomeHero
                   ? 'border-white/15 bg-white/5 text-slate-200 hover:border-neon/60 hover:text-neon'
                   : 'border-slate-200 dark:border-white/15 bg-slate-100/80 dark:bg-white/5 text-slate-700 dark:text-slate-200 hover:border-neon/60 hover:text-neon'
@@ -235,7 +235,7 @@ export const Navbar: React.FC = () => {
             <button
               type="button"
               onClick={() => setMobileOpen((m) => !m)}
-              className={`lg:hidden inline-flex h-9 w-9 items-center justify-center rounded-xl border transition ${
+              className={`lg:hidden inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl border transition ${
                 isHomeHero
                   ? 'border-white/15 bg-white/5 text-white'
                   : 'border-slate-200 dark:border-white/15 bg-slate-100 dark:bg-white/5'

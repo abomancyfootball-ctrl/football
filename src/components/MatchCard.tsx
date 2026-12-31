@@ -30,7 +30,7 @@ export const MatchCard: React.FC<Props> = ({ match, onSelect, compact = false })
       onClick={() => onSelect?.(match)}
       className={`group w-full text-start glass-card rounded-2xl transition-all duration-200 hover:-translate-y-0.5 hover:border-neon/50 ${
         isLive ? 'border-rose-500/50 shadow-[0_0_24px_rgba(244,63,94,0.18)]' : ''
-      } ${compact ? 'p-4' : 'p-5'}`}
+      } ${compact ? 'p-3.5 sm:p-4' : 'p-3.5 sm:p-5'}`}
     >
       {/* Top meta row */}
       <div className="flex items-center justify-between gap-2 mb-4">
@@ -55,12 +55,12 @@ export const MatchCard: React.FC<Props> = ({ match, onSelect, compact = false })
       </div>
 
       {/* Teams + Score */}
-      <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3">
+      <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-3">
         {/* Home */}
-        <div className="flex items-center gap-3 min-w-0">
-          <TeamLogo team={home} size={compact ? 36 : 44} />
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+          <TeamLogo team={home} size={32} className="sm:w-11 sm:h-11" />
           <div className="min-w-0">
-            <p className="font-bold text-sm sm:text-base text-slate-900 dark:text-white truncate">
+            <p className="font-bold text-xs sm:text-base text-slate-900 dark:text-white truncate">
               {home ? pick(lang, home.nameEn, home.nameAr) : pick(lang, match.homePlaceholderEn, match.homePlaceholderAr) || t.common.tbd}
             </p>
             {home && (
@@ -72,7 +72,7 @@ export const MatchCard: React.FC<Props> = ({ match, onSelect, compact = false })
         </div>
 
         {/* Center Score / Time */}
-        <div className="text-center px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-pitch-950/90 border border-slate-200 dark:border-white/10 min-w-[78px]">
+        <div className="text-center px-2 sm:px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-pitch-950/90 border border-slate-200 dark:border-white/10 min-w-[60px] sm:min-w-[78px]">
           {isLive || isCompleted ? (
             <>
               <div
@@ -104,9 +104,9 @@ export const MatchCard: React.FC<Props> = ({ match, onSelect, compact = false })
         </div>
 
         {/* Away */}
-        <div className="flex items-center justify-end gap-3 min-w-0 text-end">
+        <div className="flex items-center justify-end gap-2 sm:gap-3 min-w-0 text-end">
           <div className="min-w-0">
-            <p className="font-bold text-sm sm:text-base text-slate-900 dark:text-white truncate">
+            <p className="font-bold text-xs sm:text-base text-slate-900 dark:text-white truncate">
               {away ? pick(lang, away.nameEn, away.nameAr) : pick(lang, match.awayPlaceholderEn, match.awayPlaceholderAr) || t.common.tbd}
             </p>
             {away && (
@@ -115,7 +115,7 @@ export const MatchCard: React.FC<Props> = ({ match, onSelect, compact = false })
               </p>
             )}
           </div>
-          <TeamLogo team={away} size={compact ? 36 : 44} />
+          <TeamLogo team={away} size={32} className="sm:w-11 sm:h-11" />
         </div>
       </div>
 
